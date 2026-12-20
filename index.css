@@ -1,0 +1,27 @@
+#game-container{
+    background-color:rgb(5, 5, 121);
+    color:#eef0f2;
+    width:90vw;
+    height:40vw;
+    max-width:1280px;
+    aspect-ratio:16/10;
+    border:10px solid rgb(2, 2, 112);
+}
+
+#question{
+    font-size:60px;
+    margin-bottom:20px;
+    text-align:center;
+    padding:10px;
+}
+
+.answers{
+    font-size:30px;
+    margin:10px;
+    padding:10px;
+    text-align:center;
+    border:2px solid #eef0f2;
+    cursor:pointer;
+    width:20%;
+    display:inline-block;
+}
