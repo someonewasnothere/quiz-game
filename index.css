@@ -2,9 +2,9 @@
     background-color:rgb(5, 5, 121);
     color:#eef0f2;
     width:90vw;
-    height:40vw;
+    height:50vw;
     max-width:1280px;
-    aspect-ratio:16/10;
+    aspect-ratio:16/9;
     border:10px solid rgb(2, 2, 112);
 }
 
