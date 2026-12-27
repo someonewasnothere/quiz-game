@@ -251,17 +251,19 @@ const questions = [
   }
 ];
 
-let currentQuestion =1;
+let currentQuestion =0;
 let lives = 3;
 let highscore = 0;
 
+
 const question = document.getElementById("questiontext");
 const choices = document.querySelectorAll('.answers');
+const livesElement = document.getElementById("lives");
 const highscoreElement = document.getElementById("highscore");
-choices.forEach((choice) => {
+choices.forEach((choice,index) => {
   choice.addEventListener("click", (event) => {
     const selected = event.currentTarget.textContent;
-    handleChoiceClick(selected);
+    checkAnswer(index);
   });
 });
 
@@ -280,7 +282,7 @@ function loadQuestion() {
 };
 
 
-//check answer
+//check answer, goes to next question, changes lives and score in scoreboard too (ts was horrible, check again later)
 function checkAnswer(selectedIndex) {
   const current = questions[currentQuestion];
   if (!current) return;
@@ -289,14 +291,23 @@ function checkAnswer(selectedIndex) {
   });
   if (selectedIndex === current.answer) {
     highscore++;
-    highscoreElement.textContent = "Highscore: " + highscore;
+    highscoreElement.textContent = "Score: " + highscore;
   } else {
     lives--;
+    livesElement.textContent = "Lives: " + lives;
   }
+  if (lives <= 0) {
+    question.textContent = "Game Over";
+    return;
+  } 
   currentQuestion++;
-  loadQuestion();
-};
-
+  if (currentQuestion < questions.length) {
+    loadQuestion();
+  }
+  else {
+    question.textContent = `You Win! Final Score: ${highscore}`;
+  }
+}
 
 
 loadQuestion();
