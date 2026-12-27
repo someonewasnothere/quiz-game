@@ -255,27 +255,48 @@ let currentQuestion =1;
 let lives = 3;
 let highscore = 0;
 
-//const question = document.getElementById("questiontext");
+const question = document.getElementById("questiontext");
 const choices = document.querySelectorAll('.answers');
 const highscoreElement = document.getElementById("highscore");
-/*
-function loadQuestion() {
-  question.textContent = questions[currentQuestion].q;
-  choices.forEach((choice, index) => {choice.textContent = questions[currentQuestion].choices[index];});
-};
-*/
+choices.forEach((choice) => {
+  choice.addEventListener("click", (event) => {
+    const selected = event.currentTarget.textContent;
+    handleChoiceClick(selected);
+  });
+});
 
-
+//loads question/choices 
 function loadQuestion() {
   //current variable easy way to get the current question object (question, choices, answer), based on currentQuestion (which is an index #)
   const current = questions[currentQuestion];
+  if (!current) return;
   //finds question id in html and makes it text content into whatever current.q (the question) is
   question.textContent = current.q;
-  
+  //loops through all the choice elements and sets their text content to the corresponding choice in the current question object
   choices.forEach((choice, index) => {
     choice.textContent = current.choices[index] ?? "";
     choice.disabled = index >= current.choices.length;
   });
-}
+};
+
+
+//check answer
+function checkAnswer(selectedIndex) {
+  const current = questions[currentQuestion];
+  if (!current) return;
+  choices.forEach((choice) => {
+    choice.disabled = true;
+  });
+  if (selectedIndex === current.answer) {
+    highscore++;
+    highscoreElement.textContent = "Highscore: " + highscore;
+  } else {
+    lives--;
+  }
+  currentQuestion++;
+  loadQuestion();
+};
+
+
 
 loadQuestion();
