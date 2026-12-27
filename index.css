@@ -4,11 +4,12 @@
     width:90vw;
     height:50vw;
     max-width:1280px;
+    max-height: 720px;
     aspect-ratio:16/9;
     border:10px solid rgb(2, 2, 112);
 }
 
-#question{
+#questiontext{
     font-size:60px;
     margin-bottom:20px;
     text-align:center;
@@ -24,4 +25,71 @@
     cursor:pointer;
     width:20%;
     display:inline-block;
+    transition: transform 0.3s ease;
+}
+.answers:hover {
+    transform: scale(1.05);
+    background-color: rgba(238, 240, 242, 0.1);
+}
+
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+#scoreboard{
+    flex-direction: column;
+}
+
+#scoreboard-title{
+    font-size: 60px;
+    margin: 10px;
+    
+}
+
+#scoreboard{
+    background-color: rgb(5, 5, 121);
+    color: white;
+    width: 400px;
+    height: 400px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    margin: 10px;
+
+}
+
+#lives, #highscore {
+    margin: 10px;
+    font-size: clamp(12px, 2vw, 24px);
+    display: block;
+    text-align: center;
+}
+
+#quests{
+    background-color: rgb(5, 5, 121);
+    color: white;
+    width: 800px;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    margin: 10px;
+    font-size: 30px;
+}
+
+#settings{
+    border: 2px solid black;
+    padding: 10px;
+    font-size: 30px;
+    background-color: rgb(5, 5, 121);
+    color: white;
+    font-size: 40px;
+}
+
+#colors, #volume, #music {
+    margin: 10px;
+    display: block;
+    font-size: 20px;
 }

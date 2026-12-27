@@ -1,107 +1,281 @@
 const questions = [
   {
-    "question": "Q.1 Count the 'F's in this sentence: \"Finished files are the result of years of scientific study combined with the experience of years.\"",
-    "options": ["3", "4", "5", "6"],
-    "answer": "6"
+    q: "Which planet is known as the Red Planet?",
+    choices: ["Venus", "Mars", "Jupiter", "Saturn"],
+    answer: 1
   },
   {
-    "question": "Q.2 Which line is longer?",
-    "options": ["Top line", "Bottom line", "Neither, they are identical", "The border around the question"],
-    "answer": "Neither, they are identical"
+    q: "What is the largest ocean on Earth?",
+    choices: ["Atlantic", "Indian", "Arctic", "Pacific"],
+    answer: 3
   },
   {
-    "question": "Q.3 Click the smallest number.",
-    "options": ["0.5", "-100", "1/10", "0"],
-    "answer": "-100"
+    q: "Who wrote the play 'Romeo and Juliet'?",
+    choices: ["Charles Dickens", "William Shakespeare", "Mark Twain", "Jane Austen"],
+    answer: 1
   },
   {
-    "question": "Q.4 Press the 'A' button.",
-    "options": ["B", "C", "D", "E"],
-    "answer": "KEY_A"
+    q: "What is the chemical symbol for gold?",
+    choices: ["Ag", "Gd", "Au", "Go"],
+    answer: 2
   },
   {
-    "question": "Q.5 What is the 3rd word in this question?",
-    "options": ["is", "the", "3rd", "word"],
-    "answer": "the"
+    q: "Which country is home to the kangaroo?",
+    choices: ["New Zealand", "South Africa", "Australia", "Brazil"],
+    answer: 2
   },
   {
-    "question": "Q.6 Move the slider to 100%. (Timer: 10s)",
-    "options": ["Drag slider", "Click 99%", "Click 100 in prompt", "Wait"],
-    "answer": "Click 100 in prompt"
+    q: "How many continents are there on Earth?",
+    choices: ["5", "6", "7", "8"],
+    answer: 2
   },
   {
-    "question": "Q.7 Highlight the secret password hidden on this page.",
-    "options": ["Hint", "Reveal", "Give up", "Password"],
-    "answer": "HIGHLIGHT_TEXT"
+    q: "What is the fastest land animal?",
+    choices: ["Lion", "Cheetah", "Horse", "Gazelle"],
+    answer: 1
   },
   {
-    "question": "Q.8 Turn the volume down to pass.",
-    "options": ["Mute", "0%", "Quiet", "Silence"],
-    "answer": "DRAG_SLIDER_OFF"
+    q: "Which gas do plants absorb from the atmosphere?",
+    choices: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"],
+    answer: 2
   },
   {
-    "question": "Q.9 Wait until the button turns green, then click it. (Timer: 8s)",
-    "options": ["Red", "Yellow", "Blue", "Purple"],
-    "answer": "Click 'green' in prompt"
+    q: "What is the capital city of Japan?",
+    choices: ["Kyoto", "Osaka", "Seoul", "Tokyo"],
+    answer: 3
   },
   {
-    "question": "Q.10 Close the popup to continue.",
-    "options": ["OK", "Cancel", "X", "Ignore"],
-    "answer": "DRAG_POPUP_OFF"
+    q: "Which instrument has 88 keys?",
+    choices: ["Guitar", "Violin", "Piano", "Flute"],
+    answer: 2
   },
   {
-    "question": "Q.11 Click the button that was in the bottom-left corner on the previous question.",
-    "options": ["Top-left", "Top-right", "Bottom-left", "Bottom-right"],
-    "answer": "Bottom-left"
+    q: "What is the hardest natural substance on Earth?",
+    choices: ["Iron", "Diamond", "Quartz", "Titanium"],
+    answer: 1
   },
   {
-    "question": "Q.12 Do NOT move your mouse for 5 seconds. (Timer: 5s)",
-    "options": ["FREE SKIP", "Click here", "Move mouse", "Wait"],
-    "answer": "DO_NOTHING"
+    q: "How many sides does a hexagon have?",
+    choices: ["5", "6", "7", "8"],
+    answer: 1
   },
   {
-    "question": "Q.13 Which button is slightly different?",
-    "options": ["Square 1", "Square 2", "Square 3", "Square 4"],
-    "answer": "Square 4"
+    q: "Which organ pumps blood through the human body?",
+    choices: ["Lungs", "Liver", "Heart", "Kidneys"],
+    answer: 2
   },
   {
-    "question": "Q.14 Quickly click the buttons in alphabetical order: D, A, C, B. (Timer: 6s)",
-    "options": ["D", "A", "C", "B"],
-    "answer": "A, B, C, D"
+    q: "What is the smallest prime number?",
+    choices: ["0", "1", "2", "3"],
+    answer: 2
   },
   {
-    "question": "Q.15 Double-click the invisible button.",
-    "options": ["Top-left", "Center", "Bottom-right", "Press Tab + Enter"],
-    "answer": "TAB_ENTER"
+    q: "In which city is the Eiffel Tower located?",
+    choices: ["London", "Rome", "Paris", "Berlin"],
+    answer: 2
   },
   {
-    "question": "Q.16 Solve: 8 ÷ 2(2 + 2)",
-    "options": ["1", "16", "4", "Error"],
-    "answer": "16"
+    q: "Who painted the Mona Lisa?",
+    choices: ["Vincent van Gogh", "Pablo Picasso", "Leonardo da Vinci", "Michelangelo"],
+    answer: 2
   },
   {
-    "question": "Q.17 Find the real 'Finish' button.",
-    "options": ["Finish 1", "Finish 2", "Finish 3", "Finish 12"],
-    "answer": "Finish 12"
+    q: "What is the boiling point of water at sea level in Celsius?",
+    choices: ["50°C", "90°C", "100°C", "120°C"],
+    answer: 2
   },
   {
-    "question": "Q.18 Remember the order from Q.14? Click the 3rd letter you pressed.",
-    "options": ["A", "B", "C", "D"],
-    "answer": "C"
+    q: "Which planet is closest to the Sun?",
+    choices: ["Venus", "Mercury", "Mars", "Earth"],
+    answer: 1
   },
   {
-    "question": "Q.19 Break the padlock. (Timer: 10s)",
-    "options": ["0-0-0", "1-2-3", "0-1-9", "9-1-1"],
-    "answer": "0-1-9"
+    q: "What is the capital of France?",
+    choices: ["Lyon", "Marseille", "Paris", "Nice"],
+    answer: 2
   },
   {
-    "question": "Q.20 Press the button to win.",
-    "options": ["WIN", "LOSE", "RETRY", "QUIT"],
-    "answer": "TAB_SPACE"
+    q: "How many legs does a spider have?",
+    choices: ["6", "8", "10", "12"],
+    answer: 1
+  },
+  {
+    q: "Which element has the chemical symbol 'O'?",
+    choices: ["Gold", "Oxygen", "Osmium", "Iron"],
+    answer: 1
+  },
+  {
+    q: "What is the largest mammal in the world?",
+    choices: ["African Elephant", "Blue Whale", "Giraffe", "Hippopotamus"],
+    answer: 1
+  },
+  {
+    q: "Which country gifted the Statue of Liberty to the United States?",
+    choices: ["United Kingdom", "Spain", "France", "Italy"],
+    answer: 2
+  },
+  {
+    q: "What is the main language spoken in Brazil?",
+    choices: ["Spanish", "Portuguese", "French", "English"],
+    answer: 1
+  },
+  {
+    q: "How many hours are in a day?",
+    choices: ["12", "20", "24", "36"],
+    answer: 2
+  },
+  {
+    q: "Which desert is the largest hot desert in the world?",
+    choices: ["Gobi", "Kalahari", "Sahara", "Mojave"],
+    answer: 2
+  },
+  {
+    q: "What is the square root of 64?",
+    choices: ["6", "7", "8", "9"],
+    answer: 2
+  },
+  {
+    q: "Which bird is known for its ability to mimic human speech?",
+    choices: ["Penguin", "Parrot", "Ostrich", "Eagle"],
+    answer: 1
+  },
+  {
+    q: "What is the capital of Canada?",
+    choices: ["Toronto", "Vancouver", "Ottawa", "Montreal"],
+    answer: 2
+  },
+  {
+    q: "Which metal is liquid at room temperature?",
+    choices: ["Lead", "Mercury", "Zinc", "Copper"],
+    answer: 1
+  },
+  {
+    q: "How many players are on a soccer team on the field at one time?",
+    choices: ["9", "10", "11", "12"],
+    answer: 2
+  },
+  {
+    q: "What is the longest river in the world?",
+    choices: ["Mississippi", "Nile", "Yangtze", "Danube"],
+    answer: 1
+  },
+  {
+    q: "Which famous scientist developed the theory of relativity?",
+    choices: ["Isaac Newton", "Albert Einstein", "Galileo Galilei", "Nikola Tesla"],
+    answer: 1
+  },
+  {
+    q: "What is the freezing point of water in Fahrenheit?",
+    choices: ["0°F", "16°F", "32°F", "40°F"],
+    answer: 2
+  },
+  {
+    q: "Which country is famous for inventing pizza?",
+    choices: ["Greece", "France", "Italy", "Spain"],
+    answer: 2
+  },
+  {
+    q: "How many rings are on the Olympic flag?",
+    choices: ["4", "5", "6", "7"],
+    answer: 1
+  },
+  {
+    q: "What is the capital of the United Kingdom?",
+    choices: ["Dublin", "Edinburgh", "London", "Manchester"],
+    answer: 2
+  },
+  {
+    q: "Which planet has the most prominent ring system?",
+    choices: ["Jupiter", "Saturn", "Uranus", "Neptune"],
+    answer: 1
+  },
+  {
+    q: "What do bees collect from flowers to make honey?",
+    choices: ["Sap", "Nectar", "Water", "Seeds"],
+    answer: 1
+  },
+  {
+    q: "Which US state is known as the Sunshine State?",
+    choices: ["California", "Texas", "Florida", "Arizona"],
+    answer: 2
+  },
+  {
+    q: "How many bones are in the adult human body?",
+    choices: ["186", "206", "226", "256"],
+    answer: 1
+  },
+  {
+    q: "What is the capital of Germany?",
+    choices: ["Munich", "Frankfurt", "Hamburg", "Berlin"],
+    answer: 3
+  },
+  {
+    q: "Which fictional wizard attended Hogwarts?",
+    choices: ["Gandalf", "Merlin", "Harry Potter", "Dumbledore"],
+    answer: 2
+  },
+  {
+    q: "What is the chemical formula for water?",
+    choices: ["CO2", "H2O", "O2", "NaCl"],
+    answer: 1
+  },
+  {
+    q: "Which animal is known as the Ship of the Desert?",
+    choices: ["Horse", "Camel", "Llama", "Donkey"],
+    answer: 1
+  },
+  {
+    q: "In what year did the Titanic sink?",
+    choices: ["1905", "1912", "1918", "1923"],
+    answer: 1
+  },
+  {
+    q: "Which continent is Egypt located in?",
+    choices: ["Asia", "Europe", "Africa", "South America"],
+    answer: 2
+  },
+  {
+    q: "What is the largest planet in our solar system?",
+    choices: ["Earth", "Saturn", "Jupiter", "Neptune"],
+    answer: 2
+  },
+  {
+    q: "Which fruit is known for having its seeds on the outside?",
+    choices: ["Apple", "Strawberry", "Banana", "Orange"],
+    answer: 1
+  },
+  {
+    q: "What is the capital of Spain?",
+    choices: ["Barcelona", "Seville", "Valencia", "Madrid"],
+    answer: 3
   }
 ];
 
-let currentQuestion =0;
+let currentQuestion =1;
 let lives = 3;
-let skips = 3;
 let highscore = 0;
+
+//const question = document.getElementById("questiontext");
+const choices = document.querySelectorAll('.answers');
+const highscoreElement = document.getElementById("highscore");
+/*
+function loadQuestion() {
+  question.textContent = questions[currentQuestion].q;
+  choices.forEach((choice, index) => {choice.textContent = questions[currentQuestion].choices[index];});
+};
+*/
+
+
+function loadQuestion() {
+  //current variable easy way to get the current question object (question, choices, answer), based on currentQuestion (which is an index #)
+  const current = questions[currentQuestion];
+  //finds question id in html and makes it text content into whatever current.q (the question) is
+  question.textContent = current.q;
+  
+  choices.forEach((choice, index) => {
+    choice.textContent = current.choices[index] ?? "";
+    choice.disabled = index >= current.choices.length;
+  });
+}
+
+loadQuestion();
