@@ -5,6 +5,8 @@ It is a state of the art quiz, featuring customizability that has NEVER been see
 You can change the theme of the quiz, as in you can change the color of the quiz, you can change the volume of the sound you hear when you answer questions, and last but not least you can TOGGLE DARK OR LIGHT MODE WOOHOO!!!
 
 It is html/js/css so you can run this in your browser, preferably on a laptop or computer. 
+https://someonewasnothere.github.io/quiz-game/
+
 
 Motivation:
 I built this because I wanted to make a "The Impossible Quiz" by Splapp-me-do replica, turns out I'm not good enough for all of the unique trickery stuff so I just turned it into a normal quiz. Even this normal like pretty basic looking website took me 6 hours because I had to learn everything, and I mean EVERYTHING that i used in this project, including js, html, and css.
