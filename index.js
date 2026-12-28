@@ -251,7 +251,7 @@ const questions = [
   }
 ];
 
-let currentQuestion =0;
+let currentQuestion = 0;
 let lives = 3;
 let highscore = 0;
 
@@ -259,6 +259,7 @@ let highscore = 0;
 const volumeSlider = document.getElementById("Volume");
 const correctAudio = new Audio("correct sound.wav");
 const wrongAudio = new Audio("wrong sound.wav");
+const lightSwitchAudio = new Audio("lightswitch.wav");
 const question = document.getElementById("questiontext");
 const choices = document.querySelectorAll('.answers');
 const livesElement = document.getElementById("lives");
@@ -266,14 +267,27 @@ const highscoreElement = document.getElementById("highscore");
 
 correctAudio.volume = volumeSlider.value;
 wrongAudio.volume = volumeSlider.value;
+lightSwitchAudio.volume = volumeSlider.value;
 
 //change volume of audio when slider moved
 volumeSlider.addEventListener("input", () => {
   const volume = Number(volumeSlider.value);
   correctAudio.volume = volume;
   wrongAudio.volume = volume;
+  lightSwitchAudio.volume = volume;
 });
 
+
+//restart game, goes to first question and resets lives and score
+function restartGame() {
+  currentQuestion = 0;
+  lives = 3;
+  highscore = 0;
+  livesElement.textContent = "Lives: " + lives;
+  highscoreElement.textContent = "Score: " + highscore;
+  loadQuestion();
+}
+document.getElementById("restart").addEventListener("click", restartGame);
 
 //magic color picker for theme color that i still dont get 
 const colorPicker = document.getElementById("color-picker");
@@ -340,5 +354,28 @@ function checkAnswer(selectedIndex) {
   }
 }
 
+const lightSwitch = document.getElementById("lightswitch");
 
+lightSwitch.addEventListener("click", () => {
+  playSound(lightSwitchAudio);
+
+  if (lightSwitch.textContent === "On") {
+    lightSwitch.textContent = "Off";
+    lightSwitch.style.backgroundColor = "black";
+    document.body.style.backgroundColor = "black";
+  } else {
+    lightSwitch.textContent = "On";
+    lightSwitch.style.backgroundColor = "red";
+    document.body.style.backgroundColor = "white";
+  }
+});
+
+
+//magic color picker for background color that i also dont get 
+const pagecolor = document.getElementById("lightswitch");
+
+pagecolor.addEventListener("input", () => {
+  document.documentElement.style.setProperty("--background-color", pagecolor.value);
+  
+});
 loadQuestion();

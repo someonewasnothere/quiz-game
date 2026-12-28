@@ -2,7 +2,7 @@
     --main-color: #09098a;
 }
 /*magic fancy styling for the quiz game, review later*/
-#game-container, #scoreboard, #quests,#settings {
+#game-container, #scoreboard, #quests,#settings, #restart {
     background-color: var(--main-color);
 }
 
@@ -112,4 +112,33 @@ ul {
     display: block;
     font-size: 50px;
 
+}
+
+
+#restart{
+    width:160px;
+    height:80px;
+    font-size: 20px;
+    cursor: pointer;
+    margin: 10px auto;
+    border: 6px solid color-mix(in srgb, var(--main-color), white 30%);
+    padding: 10px;
+    color: white;
+}
+
+
+#lightswitch{
+    width:80px;
+    height:80px;
+    font-size: 20px;
+    cursor: pointer;
+    margin: 10px auto;
+    border: 2px solid red;
+    padding: 10px;
+    background-color: red;
+    color: rgb(248, 248, 248);
+}
+
+body {
+    background-color: var(--background-color);
 }
