@@ -255,6 +255,8 @@ let currentQuestion =0;
 let lives = 3;
 let highscore = 0;
 
+
+const volumeSlider = document.getElementById("Volume");
 const correctAudio = new Audio("correct sound.wav");
 const wrongAudio = new Audio("wrong sound.wav");
 const question = document.getElementById("questiontext");
@@ -262,8 +264,15 @@ const choices = document.querySelectorAll('.answers');
 const livesElement = document.getElementById("lives");
 const highscoreElement = document.getElementById("highscore");
 
-correctAudio.volume = 1;
-wrongAudio.volume = 1;
+correctAudio.volume = volumeSlider.value;
+wrongAudio.volume = volumeSlider.value;
+
+//change volume of audio when slider moved
+volumeSlider.addEventListener("input", () => {
+  const volume = Number(volumeSlider.value);
+  correctAudio.volume = volume;
+  wrongAudio.volume = volume;
+});
 
 
 //make button have index and listen for click 
