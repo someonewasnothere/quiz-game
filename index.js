@@ -255,11 +255,18 @@ let currentQuestion =0;
 let lives = 3;
 let highscore = 0;
 
-
+const correctAudio = new Audio("correct sound.wav");
+const wrongAudio = new Audio("wrong sound.wav");
 const question = document.getElementById("questiontext");
 const choices = document.querySelectorAll('.answers');
 const livesElement = document.getElementById("lives");
 const highscoreElement = document.getElementById("highscore");
+
+correctAudio.volume = 1;
+wrongAudio.volume = 1;
+
+
+//make button have index and listen for click 
 choices.forEach((choice,index) => {
   choice.addEventListener("click", (event) => {
     const selected = event.currentTarget.textContent;
@@ -281,6 +288,10 @@ function loadQuestion() {
   });
 };
 
+function playSound(sound) {
+  sound.currentTime = 0; //makes so no delay between clicks so even rapid fire makes sound
+  sound.play();
+};
 
 //check answer, goes to next question, changes lives and score in scoreboard too (ts was horrible, check again later)
 function checkAnswer(selectedIndex) {
@@ -292,9 +303,12 @@ function checkAnswer(selectedIndex) {
   if (selectedIndex === current.answer) {
     highscore++;
     highscoreElement.textContent = "Score: " + highscore;
+    playSound(correctAudio);
+    
   } else {
     lives--;
     livesElement.textContent = "Lives: " + lives;
+    playSound(wrongAudio);
   }
   if (lives <= 0) {
     question.textContent = "Game Over";
