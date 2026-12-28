@@ -275,6 +275,14 @@ volumeSlider.addEventListener("input", () => {
 });
 
 
+//magic color picker for theme color that i still dont get 
+const colorPicker = document.getElementById("color-picker");
+
+colorPicker.addEventListener("input", () => {
+  document.documentElement.style.setProperty("--main-color", colorPicker.value);
+});
+
+
 //make button have index and listen for click 
 choices.forEach((choice,index) => {
   choice.addEventListener("click", (event) => {

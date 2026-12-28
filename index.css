@@ -1,12 +1,19 @@
+:root {
+    --main-color: #09098a;
+}
+/*magic fancy styling for the quiz game, review later*/
+#game-container, #scoreboard, #quests,#settings {
+    background-color: var(--main-color);
+}
+
 #game-container{
-    background-color:rgb(5, 5, 121);
     color:#eef0f2;
     width:90vw;
     height:50vw;
     max-width:1280px;
     max-height: 720px;
     aspect-ratio:16/9;
-    border:10px solid rgb(2, 2, 112);
+    border: 10px solid color-mix(in srgb, var(--main-color), white 30%);
 }
 
 #questiontext{
@@ -21,7 +28,7 @@
     margin:10px;
     padding:10px;
     text-align:center;
-    border:2px solid #eef0f2;
+    border: 10px solid color-mix(in srgb, var(--main-color), white 30%);
     cursor:pointer;
     width:20%;
     display:inline-block;
@@ -29,7 +36,7 @@
 }
 .answers:hover {
     transform: scale(1.05);
-    background-color: rgba(238, 240, 242, 0.1);
+    background-color: color-mix(in srgb, var(--main-color), white 15%);
 }
 
 
@@ -49,7 +56,6 @@ ul {
 }
 
 #scoreboard{
-    background-color: rgb(5, 5, 121);
     color: white;
     width: 400px;
     height: 400px;
@@ -57,6 +63,7 @@ ul {
     justify-content: space-around;
     align-items: flex-start;
     margin: 10px;
+    border: 10px solid color-mix(in srgb, var(--main-color), white 30%);
 
 }
 
@@ -74,26 +81,35 @@ ul {
 }
 
 #quests{
-    background-color: rgb(5, 5, 121);
     color: white;
     width: 800px;
     height: 650px;
     padding: 20px;
     margin: 10px;
     font-size: 40px;
+    border: 10px solid color-mix(in srgb, var(--main-color), white 30%);
 }
 
 #settings{
-    border: 2px solid black;
+    border: 10px solid color-mix(in srgb, var(--main-color), white 30%);
     padding: 10px;
-    font-size: 30px;
-    background-color: rgb(5, 5, 121);
     color: white;
     font-size: 40px;
+    width: 800px;
+    height: 450px;
 }
 
-#colors, #volume, #music {
+#Settingstext{
+    font-size: 80px;
+    margin: 10px;
+    text-align: center;
+    margin: 10px;
+    text-align: center;
+}
+
+#colors, #audio {
     margin: 10px;
     display: block;
-    font-size: 20px;
+    font-size: 50px;
+
 }
